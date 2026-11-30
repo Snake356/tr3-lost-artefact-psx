@@ -3207,8 +3207,8 @@ static int convertRooms(FILE *pc, FILE *psx, INTU32 pc_p_NumRooms,
 	pcRects = calloc((size_t) freeuint162, (size_t) 10);
 	pcTris = calloc((size_t) freeuint163, (size_t) 8);
 	psVerts = calloc((size_t) freeuint161, (size_t) 4);
-	psRects = calloc((size_t) freeuint162, (size_t) 8);
-	psTris = calloc((size_t) freeuint163, (size_t) 4);
+	psRects = calloc((size_t) freeuint162 + 1, (size_t) 16);
+	psTris = calloc((size_t) freeuint163 + 1, (size_t) 8);
 	freeuint161 = (pc_p_NumRooms * 0x0020);
 	roomboxes = calloc((size_t) freeuint161, (size_t) 8);
 	if ((vertices == NULL) || (rectangles == NULL) || (triangles == NULL) ||
@@ -3403,7 +3403,7 @@ static int convertRooms(FILE *pc, FILE *psx, INTU32 pc_p_NumRooms,
 		/* Sets variables at the start */
 		(void) memset(&chunkOffset[0], 0, 64);
 		chunkOffset[0] = 0x00000044;
-		(void) memset(psRects, 0, (room[curroom].v_NumRectangles * 8));
+		(void) memset(psRects, 0, (room[curroom].v_NumRectangles * 16 + 16));
 		(void) memset(vertices, 0, room[curroom].v_NumVertices);
 		(void) memset(rectangles, 0, room[curroom].v_NumRectangles);
 		(void) memset(triangles, 0, room[curroom].v_NumTriangles);
@@ -3770,7 +3770,7 @@ static int convertRooms(FILE *pc, FILE *psx, INTU32 pc_p_NumRooms,
 				boxminx = boxminy = boxminz = (INTU16) 0xFFFF;
 				boxmaxx = boxmaxy = boxmaxz = (INTU16) 0x0000;
 				(void) memset(vertices, 0, room[curroom].v_NumVertices);
-				(void) memset(psRects, 0, (room[curroom].v_NumRectangles * 8));
+				(void) memset(psRects, 0, (room[curroom].v_NumRectangles * 16 + 16));
 			}
 			
 			/* Adds the needed vertices */

@@ -21,6 +21,15 @@
   VERSIONS
 ================================================================================
 
+  1.14   Bug fix: the level converter could give the last few faces
+         of a room a wrong texture when the room has many two-sided
+         faces (water). This happened in two places: at the start of
+         It's a Madhouse! (a rock wall with a water texture that
+         stretched into a long streak, and a turquoise water square)
+         and in Reunion (room 48, two orange squares in the water).
+         Both now look as in the PC version. Nothing else changes.
+         Savegames of 1.0.8 to 1.13 keep working.
+
   1.13   Update: on the Japanese and Asian Disc 1, Lara says her own
          Japanese "dame da wa" instead of the English "no" in every
          level, as in the original Japanese Tomb Raider III. The
